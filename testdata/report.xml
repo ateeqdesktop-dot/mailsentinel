@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata><org_name>Example Receiver</org_name><email>reports@example.net</email><report_id>r-001</report_id></report_metadata>
+  <policy_published><domain>example.com</domain><p>reject</p><pct>100</pct></policy_published>
+  <record><row><source_ip>192.0.2.10</source_ip><count>90</count><policy_evaluated><disposition>none</disposition><dkim>pass</dkim><spf>pass</spf></policy_evaluated></row><identifiers><header_from>example.com</header_from></identifiers></record>
+  <record><row><source_ip>198.51.100.7</source_ip><count>10</count><policy_evaluated><disposition>reject</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated></row><identifiers><header_from>example.com</header_from></identifiers></record>
+</feedback>

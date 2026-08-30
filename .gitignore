@@ -1,0 +1,3 @@
+mailsentinel
+*.test
+coverage.out
