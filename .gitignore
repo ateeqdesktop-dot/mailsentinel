@@ -1,3 +1,4 @@
 mailsentinel
+dist/
 *.test
 coverage.out
