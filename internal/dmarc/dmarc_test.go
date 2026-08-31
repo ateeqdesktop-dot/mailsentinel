@@ -38,6 +38,17 @@ func TestDeterministic(t *testing.T) {
 	}
 }
 
+func TestSARIFContract(t *testing.T) {
+	report := Report{}
+	report.Metadata.ReportID = "r"
+	report.Policy.Domain = "example.com"
+	report.Records = []Record{{}}
+	sarif := ToSARIF(Analyze(report, nil, 0))
+	if sarif["version"] != "2.1.0" {
+		t.Fatalf("unexpected SARIF version: %#v", sarif["version"])
+	}
+}
+
 func TestRejectOversize(t *testing.T) {
 	_, err := Parse(strings.NewReader(strings.Repeat("x", int(MaxBytes)+1)))
 	if err == nil {

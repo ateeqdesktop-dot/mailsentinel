@@ -26,3 +26,16 @@ jobs:
       - run: go fmt ./...
       - run: go test ./...
       - run: go vet ./...
+      - name: Build CLI
+        run: go build -o mailsentinel ./cmd/mailsentinel
+      - name: JSON and SARIF smoke tests
+        shell: bash
+        run: |
+          set +e
+          ./mailsentinel --format json --min-pass-rate 0.95 testdata/report.xml > report.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+          grep -q '"schema_version":1' report.json
+          ./mailsentinel --format sarif testdata/report.xml > report.sarif || test "$?" -eq 1
+          grep -q '"version":"2.1.0"' report.sarif
